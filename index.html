@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoServe | Find Nearby Services</title>
+    <meta name="description" content="Find nearby hospitals, restaurants, petrol pumps, and more using OpenStreetMap and Overpass API. Completely free and privacy-focused locator.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo">
+            <i class="fas fa-map-location-dot"></i>
+            <h1>GeoServe</h1>
+        </div>
+        <button id="locate-me" class="btn-primary" title="Find my location">
+            <i class="fas fa-location-crosshairs"></i>
+            <span>Locate Me</span>
+        </button>
+    </header>
+
+    <main class="app-container">
+        <!-- Sidebar/Overlay -->
+        <aside class="sidebar glass">
+            <section class="search-section">
+                <h2>Nearby Services</h2>
+                <p class="subtitle">Explore services around you</p>
+                
+                <div class="search-bar">
+                    <input type="text" id="address-input" autocomplete="off" placeholder="Search city or area...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                    <div id="search-results" class="search-dropdown hidden"></div>
+                </div>
+
+                <div class="category-grid">
+                    <button class="category-btn active" data-category="hospital" id="cat-hospital">
+                        <div class="icon-box"><i class="fas fa-hospital"></i></div>
+                        <span>Hospitals</span>
+                    </button>
+                    <button class="category-btn" data-category="restaurant" id="cat-restaurant">
+                        <div class="icon-box"><i class="fas fa-utensils"></i></div>
+                        <span>Restaurants</span>
+                    </button>
+                    <button class="category-btn" data-category="fuel" id="cat-fuel">
+                        <div class="icon-box"><i class="fas fa-gas-pump"></i></div>
+                        <span>Petrol</span>
+                    </button>
+                    <button class="category-btn" data-category="pharmacy" id="cat-pharmacy">
+                        <div class="icon-box"><i class="fas fa-capsules"></i></div>
+                        <span>Pharmacy</span>
+                    </button>
+                    <button class="category-btn" data-category="shop" id="cat-shop">
+                        <div class="icon-box"><i class="fas fa-store"></i></div>
+                        <span>Shops</span>
+                    </button>
+                    <button class="category-btn" data-category="atm" id="cat-atm">
+                        <div class="icon-box"><i class="fas fa-money-bill-transfer"></i></div>
+                        <span>ATMs</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="results-section">
+                <div class="results-header">
+                    <h3>Results</h3>
+                    <span id="results-count" class="badge">0 found</span>
+                </div>
+                <div id="results-list" class="results-list">
+                    <div class="placeholder">
+                        <i class="fas fa-search-location"></i>
+                        <p>Search for services near your location</p>
+                    </div>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Map Container -->
+        <div id="map" class="map-view"></div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+        <p>Fetching nearby services...</p>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
